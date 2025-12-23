@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title></title>
+</head>
+</html>
+
+<title> </title>
+  
+
+<style>
+/* ===== GLOBAL ===== */
+
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color:#E8F5E9;
+}
+
+/* ===== LOGIN PAGE ===== */
+
+.login-bg {
+  height: 100vh;
+  background: linear-gradient(to right, #4CAF50, #2E7D32);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  background: #ffffff;
+  padding: 30px;
+  width: 320px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-card h2 {
+  margin-bottom: 20px;
+  color: #2E7D32;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background-color: #388E3C;
+}    
+
+
+
+
+
+
+/* ===== DASHBOARD ===== */
+.header {
+  background-color: ##4CAF50;
+  color: #4CAF50;
+  padding: 15px;
+  text-align: center;
+  font-size: 20px;
+}
+.container {
+  padding: 20px;
+}
+
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+  background: white;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 8px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  width: 250px;
+  display: inline-block;
+  vertical-align: top;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.product-card h3 {
+  color: #4CAF50;
+}
+
+.product-card button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.product-card button:hover {
+  background-color: #4CAF50;
+}
+
+/* ===== CART ===== */
+.cart {
+  background: white;
+  padding: 15px;
+  margin: 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.cart button {
+  width: 100%;
+  padding: 10px;
+  background-color: #FF9800;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cart button:hover {
+  background-color: #F57C00;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.cart-animate {
+  animation: pop 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================== LOGIN ================== -->
+
+
+
+
+<div id="loginSection" class="login-bg fade-in">
+  <div class="login-card">
+    <h2><strong>FARMORA</strong></h2>
+    <input type="text" placeholder="E-MAIL ID">
+    <input type="password" placeholder="Password">
+
+    
+    
+    <!-- Forgot Password link under password -->
+    <p style="text-align: right; margin: 5px 0;"><a href="#" style="text-decoration: none; color: #4CAF50;">Forgot Password?</a></p>
+    
+    <button onclick="login()">Login</button>
+    
+    <!-- Sign Up link under button -->
+    <p style="margin-top: 15px;">Don't have an account? <a href="#" style="text-decoration: none; color: #4CAF50;">Sign Up</a></p>
+ 
+
+  </div>
+</div>
+
+
+</body>
+
+<body>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Theme Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/color-modes.js"></script>
+
+
+
+<!-- Theme icons -->
+<svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="sun-fill" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="4"/>
+  </symbol>
+  <symbol id="moon-fill" viewBox="0 0 16 16">
+    <path d="M6 0a7 7 0 1 0 7 7A7 7 0 0 1 6 0z"/>
+  </symbol>
+</svg>
+
+<header class="border-bottom">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between py-4">
+
+      <!-- Logo -->
+      <a href="/" class="d-flex align-items-center text-decoration-none">
+        <!-- Replace with SVG or image -->
+        <img src="C:\Users\ADMIN\OneDrive\Pictures\lg.png" width="100" height="120">
+        <span class="fs-3 fw-semibold text-body-emphasis"><strong>FARMORA</strong></span>
+      </a>
+
+      <!-- Navigation -->
+      <ul class="nav nav-pills">
+        <li class="nav-item">
+          <a href="#" class="nav-link active" aria-current="page">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Features</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+ 
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+ 
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content=""><meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors"><meta name="generator" content="Astro v5.13.2"><title>Carousel Template · Bootstrap v5.3</title><link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/carousel/"><script src="/docs/5.3/assets/js/color-modes.js"></script><link href="/docs/5.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"><link rel="apple-touch-icon" href="/docs/5.3/assets/img/favicons/apple-touch-icon.png" sizes="180x180"><link rel="icon" href="/docs/5.3/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/docs/5.3/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png"><link rel="manifest" href="/docs/5.3/assets/img/favicons/manifest.json"><link rel="mask-icon" href="/docs/5.3/assets/img/favicons/safari-pinned-tab.svg" color="#712cf9"><link rel="icon" href="/docs/5.3/assets/img/favicons/favicon.ico"><meta name="theme-color" content="#712cf9"><link href="carousel.css" rel="stylesheet"><style>.bd-placeholder-img{font-size:1.125rem;text-anchor:middle;-webkit-user-select:none;-moz-user-select:none;user-select:none}@media (min-width: 768px){.bd-placeholder-img-lg{font-size:3.5rem}}.b-example-divider{width:100%;height:3rem;background-color:#0000001a;border:solid rgba(0,0,0,.15);border-width:1px 0;box-shadow:inset 0 .5em 1.5em #0000001a,inset 0 .125em .5em #00000026}.b-example-vr{flex-shrink:0;width:1.5rem;height:100vh}.bi{vertical-align:-.125em;fill:currentColor}.nav-scroller{position:relative;z-index:2;height:2.75rem;overflow-y:hidden}.nav-scroller .nav{display:flex;flex-wrap:nowrap;padding-bottom:1rem;margin-top:-1px;overflow-x:auto;text-align:center;white-space:nowrap;-webkit-overflow-scrolling:touch}.btn-bd-primary{--bd-violet-bg: #712cf9;--bd-violet-rgb: 112.520718, 44.062154, 249.437846;--bs-btn-font-weight: 600;--bs-btn-color: var(--bs-white);--bs-btn-bg: var(--bd-violet-bg);--bs-btn-border-color: var(--bd-violet-bg);--bs-btn-hover-color: var(--bs-white);--bs-btn-hover-bg: #6528e0;--bs-btn-hover-border-color: #6528e0;--bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);--bs-btn-active-color: var(--bs-btn-hover-color);--bs-btn-active-bg: #5a23c8;--bs-btn-active-border-color: #5a23c8}.bd-mode-toggle{z-index:1500}.bd-mode-toggle .bi{width:1em;height:1em}.bd-mode-toggle .dropdown-menu .active .bi{display:block!important}
+</style></head> <body> <svg xmlns="http://www.w3.org/2000/svg" class="d-none"> <symbol id="check2" viewBox="0 0 16 16"> <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path> </symbol> <symbol id="circle-half" viewBox="0 0 16 16"> <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path> </symbol> <symbol id="moon-stars-fill" viewBox="0 0 16 16"> <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path> <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path> </symbol> <symbol id="sun-fill" viewBox="0 0 16 16"> <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path> </symbol> </svg> <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"> <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)"> <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"></use></svg> <span class="visually-hidden" id="bd-theme-text">Toggle theme</span> </button> <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text"> <li> <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false"> <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#sun-fill"></use></svg>
+Light
+<svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg> </button> </li> <li> <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false"> <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#moon-stars-fill"></use></svg>
+Dark
+<svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg> </button> </li> <li> <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true"> <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#circle-half"></use></svg>
+Auto
+<svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg> </button> </li> </ul> </div>  <header Home</a> </li> <li></form> </div> </div> </nav> </header> <main> <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel"> <div class="carousel-indicators"> <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button> <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button> <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button> </div> <div class="carousel-inner"> <div class="carousel-item active"> <svg aria-hidden="true" class="bd-placeholder-img " height="100%" preserveAspectRatio="xMidYMid slice" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="var(--bs-secondary-color)"></rect></svg> <div class="container"> <div class="carousel-caption text-start"> <h1><strong>NATIONAL FARMERS DAY</strong></h1> <p class="opacity-75">Continuous Gains Registered In Farm Production ,Says CM STALIN .</p> <p><a class="btn btn-lg btn-primary" href="#">Sign up today</a></p> </div> </div> </div> <div class="carousel-item"> <svg aria-hidden="true" class="bd-placeholder-img " height="100%" preserveAspectRatio="xMidYMid slice" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="var(--bs-secondary-color)"></rect></svg> <div class="container"> <div class="carousel-caption"> <h1><strong>PROTESTING OF TRICHY FARMERS</strong></h1> <p>Farmers Seek Triparite Meeting Ahead Of SAMBA Procurement In TRICHY .</p> <p><a class="btn btn-lg btn-primary" href="#">Learn more</a></p> </div> </div> </div> <div class="carousel-item"> <svg aria-hidden="true" class="bd-placeholder-img " height="100%" preserveAspectRatio="xMidYMid slice" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="var(--bs-secondary-color)"></rect></svg> <div class="container"> <div class="carousel-caption text-end"> <h1><strong>HYDERABAD'S OUTSKIRTS</strong></h1> <p>Tamilnadu Farmers Brings Palm And Jaggery To Buyers .</p> <p><a class="btn btn-lg btn-primary" href="#">Browse gallery</a></p> </div> </div> </div> </div> <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev"> <span class="carousel-control-prev-icon" aria-hidden="true"></span> <span class="visually-hidden">Previous</span> </button> <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next"> <span class="carousel-control-next-icon" aria-hidden="true"></span> <span class="visually-hidden">Next</span> </button> </div> 
+
+
+<!-- Marketing messaging and featurettes -->
+<div class="container marketing">
+
+  <!-- Three columns below the carousel -->
+  <div class="row text-center">
+
+    <!-- Column 1 -->
+    <div class="col-lg-4">
+      <img src="C:\Users\ADMIN\OneDrive\Pictures\1.jpeg"
+           width="140"
+           height="140"
+           class="rounded-circle mb-3"
+           alt="Image 1">
+      <h2 class="fw-normal"><strong>PM-KISAN</strong></h2>
+      <p>Direct Income Support To Farmers From The Government .</p>
+      <p><a class="btn btn-secondary" href="#">View details &raquo;</a></p>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col-lg-4">
+      <img src="C:\Users\ADMIN\OneDrive\Pictures\2.jpeg"
+           width="140"
+           height="140"
+           class="rounded-circle mb-3"
+           alt="Image 2">
+      <h2 class="fw-normal"><strong>PMFBY</strong></h2>
+      <p>Crop Insurance Scheme To The Farmers Of All States In INDIA  .</p>
+      <p><a class="btn btn-secondary" href="#">View details &raquo;</a></p>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col-lg-4">
+      <img src="C:\Users\ADMIN\OneDrive\Pictures\4.jpeg"
+           width="140"
+           height="140"
+           class="rounded-circle mb-3"
+           alt="Image 3">
+      <h2 class="fw-normal"><strong>PMKSY</strong></h2>
+      <p>Improve Irrigation And Water Use Managed Directly By The Government .</p>
+      <p><a class="btn btn-secondary" href="#">View details &raquo;</a></p>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================== DASHBOARD ================== -->
+<div id="dashboardSection" style="display:none">
+
+  <div class="header"><strong><<<<<<< ITEMS >>>>>>></strong></div>
+
+
+
+<div class="d-flex gap-2 justify-content-center py-5"> <span class="badge text-bg-success rounded-pill">STOCKS AVAILABLE</span> <span class="badge text-bg-danger rounded-pill">OUT OF STOCK</span> <span class="badge text-bg-warning rounded-pill">LIMITED STOCK</span>  </div>
+
+
+  <div class="container">
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\tomates.jpeg" width="180" height="180">
+      <h3>Tomatoes</h3>
+      <p>₹30 / kg</p>
+      <button onclick="addToCart(30)">Add to Cart</button>
+    </div>
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\potatoes.jpeg" width="180" height="180">
+      <h3>Potatoes</h3>
+      <p>₹25 / kg</p>
+      <button onclick="addToCart(25)">Add to Cart</button>
+    </div>
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\cabbages.jpeg" width="180" height="180">
+      <h3>Cabbages</h3>
+      <p>₹52 / kg</p>
+      <button onclick="addToCart(52)">Add to Cart</button>
+    </div>
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\radish.jpeg" width="180" height="180">
+      <h3>Radish</h3>
+      <p>₹56 / kg</p>
+      <button onclick="addToCart(56)">Add to Cart</button>
+    </div>
+
+<div class="product-card slide-up">
+  <img src="C:\Users\ADMIN\Downloads\apple.jpeg" width="180" height="180">
+      <h3>Apple</h3>
+      <p>₹180 / kg</p>
+      <button onclick="addToCart(180)">Add to Cart</button>
+    </div>
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\dragonfruit.jpeg" width="180" height="180">
+      <h3>Dragon Fruit</h3>
+      <p>₹205 / kg</p>
+      <button onclick="addToCart(205)">Add to Cart</button>
+    </div>
+
+<div class="product-card slide-up">
+  <img src="C:\Users\ADMIN\Downloads\grapes.jpeg" width="180" height="180">
+      <h3>Grapes</h3>
+      <p>₹150 / kg</p>
+      <button onclick="addToCart(150)">Add to Cart</button>
+    </div>
+
+<div class="product-card slide-up">
+  <img src="C:\Users\ADMIN\Downloads\pinapple.jpeg" width="180" height="180">
+      <h3>Pineapple</h3>
+      <p>₹160 / kg</p>
+      <button onclick="addToCart(160)">Add to Cart</button>
+    </div>
+
+<div class="product-card slide-up">
+  <img src="C:\Users\ADMIN\Downloads\brinjal.jpeg" width="180" height="180">
+      <h3>Brinjal</h3>
+      <p>₹80 / kg</p>
+      <button onclick="addToCart(80)">Add to Cart</button>
+    </div>
+
+<div class="product-card slide-up">
+  <img src="C:\Users\ADMIN\Downloads\bitterguard.jpeg" width="180" height="180">
+      <h3>Bitter Guard</h3>
+      <p>₹30 / kg</p>
+      <button onclick="addToCart(30)">Add to Cart</button>
+    </div>
+
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\bottleguard.jpeg" width="180" height="180">
+      <h3>Bottle Guard</h3>
+      <p>₹90 / kg</p>
+      <button onclick="addToCart(90)">Add to Cart</button>
+    </div>
+
+<div class="product-card slide-up">
+  <img src="C:\Users\ADMIN\Downloads\oranges.jpeg" width="180" height="180">
+      <h3>Oranges</h3>
+      <p>₹85 / kg</p>
+      <button onclick="addToCart(85)">Add to Cart</button>
+    </div>
+
+<div class="product-card slide-up">
+  <img src="C:\Users\ADMIN\Downloads\pomegranate.jpeg" width="180" height="180">
+      <h3>Pomegranate</h3>
+      <p>₹80 / kg</p>
+      <button onclick="addToCart(80)">Add to Cart</button>
+    </div>
+
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\pesticides.jpeg" width="180" height="180">
+      <h3>Pesticides</h3>
+      <p>₹550 / bottle</p>
+      <button onclick="addToCart(550)">Add to Cart</button>
+    </div>
+
+    <div class="product-card slide-up">
+      <img src="C:\Users\ADMIN\Downloads\fertilizers.jpeg" width="180" height="180">
+      <h3>Fertilizers</h3>
+      <p>₹250 / sack</p>
+      <button onclick="addToCart(250)">Add to Cart</button>
+    </div>
+
+    <div class="cart">
+      <h3>🛒 Cart</h3>
+      <p>Total: ₹<span id="totalPrice">0</span></p>
+      <button onclick="confirmPurchase()">Confirm Purchase</button>
+    </div>
+
+
+
+
+
+  </div>
+</div>
+
+<!-- ================== JAVASCRIPT ================== -->
+<script>
+let total = 0;
+
+function login() {
+  document.getElementById("loginSection").style.display = "none";
+  document.getElementById("dashboardSection").style.display = "block";
+}
+
+function addToCart(price) {
+  total += price;
+  document.getElementById("totalPrice").innerText = total;
+
+  const cart = document.querySelector(".cart");
+  cart.classList.add("cart-animate");
+  setTimeout(() => cart.classList.remove("cart-animate"), 400);
+}
+
+function confirmPurchase() {
+  if (total > 0) {
+    alert("✅ Purchase Successful !!!");
+    total = 0;
+    document.getElementById("totalPrice").innerText = total;
+  } else {
+    alert("⚠️ Cart is empty");
+  }
+}
+</script>
+
+
+
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content=""><meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors"><meta name="generator" content="Astro v5.13.2"><title>Checkout example · Bootstrap v5.3</title><link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/checkout/"><script src="/docs/5.3/assets/js/color-modes.js"></script><link href="/docs/5.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"><link rel="apple-touch-icon" href="/docs/5.3/assets/img/favicons/apple-touch-icon.png" sizes="180x180"><link rel="icon" href="/docs/5.3/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/docs/5.3/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png"><link rel="manifest" href="/docs/5.3/assets/img/favicons/manifest.json"><link rel="mask-icon" href="/docs/5.3/assets/img/favicons/safari-pinned-tab.svg" color="#712cf9"><link rel="icon" href="/docs/5.3/assets/img/favicons/favicon.ico"><meta name="theme-color" content="#712cf9"><link href="checkout.css" rel="stylesheet"><style>.bd-placeholder-img{font-size:1.125rem;text-anchor:middle;-webkit-user-select:none;-moz-user-select:none;user-select:none}@media (min-width: 768px){.bd-placeholder-img-lg{font-size:3.5rem}}.b-example-divider{width:100%;height:3rem;background-color:#0000001a;border:solid rgba(0,0,0,.15);border-width:1px 0;box-shadow:inset 0 .5em 1.5em #0000001a,inset 0 .125em .5em #00000026}.b-example-vr{flex-shrink:0;width:1.5rem;height:100vh}.bi{vertical-align:-.125em;fill:currentColor}.nav-scroller{position:relative;z-index:2;height:2.75rem;overflow-y:hidden}.nav-scroller .nav{display:flex;flex-wrap:nowrap;padding-bottom:1rem;margin-top:-1px;overflow-x:auto;text-align:center;white-space:nowrap;-webkit-overflow-scrolling:touch}.btn-bd-primary{--bd-violet-bg: #712cf9;--bd-violet-rgb: 112.520718, 44.062154, 249.437846;--bs-btn-font-weight: 600;--bs-btn-color: var(--bs-white);--bs-btn-bg: var(--bd-violet-bg);--bs-btn-border-color: var(--bd-violet-bg);--bs-btn-hover-color: var(--bs-white);--bs-btn-hover-bg: #6528e0;--bs-btn-hover-border-color: #6528e0;--bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);--bs-btn-active-color: var(--bs-btn-hover-color);--bs-btn-active-bg: #5a23c8;--bs-btn-active-border-color: #5a23c8}.bd-mode-toggle{z-index:1500}.bd-mode-toggle .bi{width:1em;height:1em}.bd-mode-toggle .dropdown-menu .active .bi{display:block!important}
+</style></head> <body class="bg-body-tertiary"> <svg xmlns="http://www.w3.org/2000/svg" class="d-none"> <symbol id="check2" viewBox="0 0 16 16"> <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path> </symbol> <symbol id="circle-half" viewBox="0 0 16 16"> <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path> </symbol> <symbol id="moon-stars-fill" viewBox="0 0 16 16"> <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path> <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path> </symbol> <symbol id="sun-fill" viewBox="0 0 16 16"> <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path> </symbol> </svg> <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"> <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)"> <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"></use></svg> <span class="visually-hidden" id="bd-theme-text">Toggle theme</span> </button> <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text"> <li> <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false"> <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#sun-fill"></use></svg>
+Light
+<svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg> </button> </li> <li> <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false"> <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#moon-stars-fill"></use></svg>
+Dark
+<svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg> </button> </li> <li> <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true"> <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#circle-half"></use></svg>
+Auto
+<svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg> </button> </li> </ul> </div>  <div class="container"> <main> <div class="py-5 text-center"> <img class="d-block mx-auto mb-4"  alt="" width="72" height="57"> <h1 class="h2"><strong>CHECKOUTS</strong></h1> <p class="lead">.</p> </div> <div class="row g-5"> <div class="col-md-5 col-lg-4 order-md-last"> <h4 class="d-flex justify-content-between align-items-center mb-3"> <span class="text-primary">Your cart</span> <span class="badge bg-primary rounded-pill">3</span> </h4> <ul class="list-group mb-3"> <li class="list-group-item d-flex justify-content-between lh-sm"> <div> <h6 class="my-0">Product name</h6> <small class="text-body-secondary">Brief description</small> </div> <span class="text-body-secondary"></span> </li> <li class="list-group-item d-flex justify-content-between lh-sm"> <div> <h6 class="my-0">Second product</h6> <small class="text-body-secondary">Brief description</small> </div> <span class="text-body-secondary"></span> </li> <li class="list-group-item d-flex justify-content-between lh-sm"> <div> <h6 class="my-0">Third item</h6> <small class="text-body-secondary">Brief description</small> </div> <span class="text-body-secondary"></span> </li> <li class="list-group-item d-flex justify-content-between bg-body-tertiary"> <div class="text-success"> <h6 class="my-0">Promo code</h6> <small>EXAMPLECODE</small> </div> <span class="text-success"></span> </li> <li class="list-group-item d-flex justify-content-between"> <span></span> <strong></strong> </li> </ul> <form class="card p-2"> <div class="input-group"> <input type="text" class="form-control" placeholder="Promo code"> <button type="submit" class="btn btn-secondary">Redeem</button> </div> </form> </div> <div class="col-md-7 col-lg-8"> <h4 class="mb-3">Billing address</h4> <form class="needs-validation" novalidate> <div class="row g-3"> <div class="col-sm-6"> <label for="firstName" class="form-label">First name</label> <input type="text" class="form-control" id="firstName" placeholder="" value="" required> <div class="invalid-feedback">
+Valid first name is required.
+</div> </div> <div class="col-sm-6"> <label for="lastName" class="form-label">Last name</label> <input type="text" class="form-control" id="lastName" placeholder="" value="" required> <div class="invalid-feedback">
+Valid last name is required.
+</div> </div> <div class="col-12"> <label for="username" class="form-label">Username</label> <div class="input-group has-validation"> <span class="input-group-text">@</span> <input type="text" class="form-control" id="username" placeholder="Username" required> <div class="invalid-feedback">
+Your username is required.
+</div> </div> </div> <div class="col-12"> <label for="email" class="form-label">Email <span class="text-body-secondary">(Optional)</span></label> <input type="email" class="form-control" id="email" placeholder="you@example.com"> <div class="invalid-feedback">
+Please enter a valid email address for shipping updates.
+</div> </div> <div class="col-12"> <label for="address" class="form-label">Address</label> <input type="text" class="form-control" id="address" placeholder="1234 Main St" required> <div class="invalid-feedback">
+Please enter your shipping address.
+</div> </div> <div class="col-12"> <label for="address2" class="form-label">Address 2 <span class="text-body-secondary">(Optional)</span></label> <input type="text" class="form-control" id="address2" placeholder="Apartment or suite"> </div> <div class="col-md-5"> <label for="country" class="form-label">Country</label> <select class="form-select" id="country" required> <option value="">Choose...</option> <option>United States</option> </select> <div class="invalid-feedback">
+Please select a valid country.
+</div> </div> <div class="col-md-4"> <label for="state" class="form-label">State</label> <select class="form-select" id="state" required> <option value="">Choose...</option> <option>California</option> </select> <div class="invalid-feedback">
+Please provide a valid state.
+</div> </div> <div class="col-md-3"> <label for="zip" class="form-label">Zip</label> <input type="text" class="form-control" id="zip" placeholder="" required> <div class="invalid-feedback">
+Zip code required.
+</div> </div> </div> <hr class="my-4"> <div class="form-check"> <input type="checkbox" class="form-check-input" id="same-address"> <label class="form-check-label" for="same-address">Shipping address is the same as my billing address</label> </div> <div class="form-check"> <input type="checkbox" class="form-check-input" id="save-info"> <label class="form-check-label" for="save-info">Save this information for next time</label> </div> <hr class="my-4"> <h4 class="mb-3">Payment</h4> <div class="my-3"> <div class="form-check"> <input id="credit" name="paymentMethod" type="radio" class="form-check-input" checked required> <label class="form-check-label" for="credit">Credit card</label> </div> <div class="form-check"> <input id="debit" name="paymentMethod" type="radio" class="form-check-input" required> <label class="form-check-label" for="debit">Debit card</label> </div> <div class="form-check"> <input id="paypal" name="paymentMethod" type="radio" class="form-check-input" required> <label class="form-check-label" for="paypal">PayPal</label> </div> </div> <div class="row gy-3"> <div class="col-md-6"> <label for="cc-name" class="form-label">Name on card</label> <input type="text" class="form-control" id="cc-name" placeholder="" required> <small class="text-body-secondary">Full name as displayed on card</small> <div class="invalid-feedback">
+Name on card is required
+</div> </div> <div class="col-md-6"> <label for="cc-number" class="form-label">Credit card number</label> <input type="text" class="form-control" id="cc-number" placeholder="" required> <div class="invalid-feedback">
+Credit card number is required
+</div> </div> <div class="col-md-3"> <label for="cc-expiration" class="form-label">Expiration</label> <input type="text" class="form-control" id="cc-expiration" placeholder="" required> <div class="invalid-feedback">
+Expiration date required
+</div> </div> <div class="col-md-3"> <label for="cc-cvv" class="form-label">CVV</label> <input type="text" class="form-control" id="cc-cvv" placeholder="" required> <div class="invalid-feedback">
+Security code required
+</div> </div> </div> <hr class="my-4"> <button class="w-100 btn btn-primary btn-lg" type="submit">Continue to checkout</button> </form> </div> </div> </main> <footer class="my-5 pt-5 text-body-secondary text-center text-small"> <p class="mb-1">&copy; 2017–2025 Company Name</p> <ul class="list-inline"> <li class="list-inline-item"><a href="#">Privacy</a></li> <li class="list-inline-item"><a href="#">Terms</a></li> <li class="list-inline-item"><a href="#">Support</a></li> </ul> </footer> </div>   <script src="/docs/5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" class="astro-vvvwv3sm"></script> <script src="checkout.js" class="astro-vvvwv3sm"></script> </body> </html>
+
+
+
+
+
+</body>
+</html>

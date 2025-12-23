@@ -1,0 +1,3 @@
+.in-stock { color: green; font-weight: bold; }
+.limited { color: orange; font-weight: bold; }
+.out { color: red; font-weight: bold; }

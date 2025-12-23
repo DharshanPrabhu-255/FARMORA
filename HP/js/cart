@@ -1,0 +1,21 @@
+// cart.js
+
+let total = 0;
+
+function addToCart(price) {
+    // Add price to total
+    total += price;
+
+    // Update total in cart
+    document.getElementById("totalPrice").innerText = total;
+
+    // Optional: Add cart animation
+    const cart = document.querySelector(".cart");
+    cart.classList.add("cart-animate");
+
+    // Remove animation class after it finishes
+    setTimeout(() => {
+        cart.classList.remove("cart-animate");
+    }, 400);
+}
+

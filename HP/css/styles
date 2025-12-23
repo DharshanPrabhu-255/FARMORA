@@ -1,0 +1,109 @@
+/* ===== GLOBAL STYLES ===== */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #A5D6A7;
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-bg {
+    height: 100vh;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 30px;
+    width: 320px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-card h2 {
+    margin-bottom: 20px;
+    color: #2E7D32;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background-color: #388E3C
+}
+
+
+/* ===== DASHBOARD ===== */
+.header {
+    background-color: #2E7D32;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.container {
+    padding: 20px;
+}
+
+/* ===== PRODUCT CARDS ===== */
+.product-card {
+    background: white;
+    padding: 15px;
+    margin: 15px;
+    border-radius: 8px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    width: 250px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.product-card h3 {
+    margin-top: 0;
+    color: #2E7D32;
+}
+
+.product-card p {
+    margin: 5px 0;
+}
+
+.product-card button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 8px;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.product-card button:hover {
+    background-color: #388E3C;
+}
+
+
+
+
+
+
